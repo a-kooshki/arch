@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فرم عضویت پاراکس</title>
+<style>
+
+
+/* اضافه کردن فونت وزیر */
+@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazir-font@33.003/Vazir-font-face.css');
+
+body {
+  font-family: 'Vazir', sans-serif;
+  direction: rtl;
+  color: #222;
+}
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #0a2a43, #0f3b60);
+        display: flex;
+        justify-content: center;
+        padding: 30px;
+    }
+
+    .glass-box {
+        width: 100%;
+        max-width: 600px;
+        padding: 25px;
+        border-radius: 18px;
+        backdrop-filter: blur(12px);
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        color: white;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #ffffff;
+        font-size: 1.6rem;
+    }
+
+    .input-group {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 15px;
+    }
+
+    label {
+        margin-bottom: 5px;
+        font-size: 0.95rem;
+    }
+
+    input, select, textarea {
+        padding: 12px;
+        border-radius: 12px;
+        border: none;
+        outline: none;
+        font-size: 1rem;
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(10px);
+    }
+
+    textarea {
+        height: 90px;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        margin-top: 15px;
+        border: none;
+        border-radius: 15px;
+        background: #ffffffcc;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ffffffee;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="glass-box">
+    <h2>📄 فرم عضویت انجمن معماری پاراکس</h2>
+
+    <form id="membershipForm">
+
+        <div class="input-group">
+            <label>👤 نام و نام خانوادگی *</label>
+            <input type="text" name="fullname" required pattern="^[آ-یa-zA-Z\s]+$">
+        </div>
+
+        <div class="input-group">
+            <label>🎓 شماره دانشجویی *</label>
+            <input type="text" name="studentId" required pattern="^[0-9]{4,20}$">
+        </div>
+
+        <div class="input-group">
+            <label>🎂 تاریخ تولد</label>
+            <input type="text" id="birthday" name="birth" placeholder="YYYY/MM/DD" required />
+<script src="https://unpkg.com/jalaali-datepicker/dist/jalaali-datepicker.min.js"></script>
+<script>
+  new DatePicker('#birth', {
+    format: 'YYYY/MM/DD'
+  });
+</script>
+        </div>
+
+        <div class="input-group">
+            <label>📱 شماره همراه *</label>
+            <input type="text" name="phone" required pattern="^(09[0-9]{9}|\\+989[0-9]{9})$" placeholder="مثل: 09123456789">
+        </div>
+
+        <div class="input-group">
+            <label>🏛️ رشته تحصیلی *</label>
+            <input type="text" name="field" required>
+        </div>
+
+        <div class="input-group">
+            <label>📚 ترم *</label>
+            <input type="number" name="term" min="1" max="12" required>
+        </div>
+
+        <div class="input-group">
+            <label>🕒 وضعیت تحصیل *</label>
+            <select name="status" required>
+                <option value="">انتخاب کنید…</option>
+                <option value="روزانه">روزانه</option>
+                <option value="شبانه">شبانه</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label>📍 بومی یا غیر بومی *</label>
+            <select name="resident" id="residentSelect" required>
+                <option value="">انتخاب کنید…</option>
+                <option value="بومی">بومی</option>
+                <option value="غیر بومی">غیر بومی</option>
+            </select>
+        </div>
+
+        <div class="input-group hidden" id="cityBox">
+            <label>🌆 شهر محل سکونت</label>
+            <input type="text" name="city">
+        </div>
+
+        <div class="input-group">
+            <label>🤝 آیا عضو انجمن‌های دیگر هستید؟ *</label>
+            <select name="otherClub" id="clubSelect" required>
+                <option value="">انتخاب کنید…</option>
+                <option value="خیر">خیر</option>
+                <option value="بله">بله</option>
+            </select>
+        </div>
+
+        <div class="input-group hidden" id="clubNameBox">
+            <label>🏷️ نام انجمن</label>
+            <input type="text" name="clubName">
+        </div>
+
+        <div class="input-group">
+            <label>🛠️ بخش‌های مورد علاقه همکاری</label>
+            <textarea name="skills" placeholder="مثال: برگزاری همایش، مقاله‌نویسی، تولید محتوا..."></textarea>
+        </div>
+
+        <button type="submit">ثبت اطلاعات</button>
+    </form>
+
+</div>
+
+<script>
+document.getElementById("residentSelect").addEventListener("change", e => {
+    document.getElementById("cityBox").classList.toggle("hidden", e.target.value !== "غیر بومی");
+});
+
+document.getElementById("clubSelect").addEventListener("change", e => {
+    document.getElementById("clubNameBox").classList.toggle("hidden", e.target.value !== "بله");
+});
+
+document.getElementById("membershipForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const form = new FormData(e.target);
+    const data = Object.fromEntries(form.entries());
+
+    const req = await fetch("/save", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+
+    const res = await req.json();
+    if (res.ok) {
+        alert("اطلاعات با موفقیت ذخیره شد");
+        e.target.reset();
+    } else {
+        alert("خطایی رخ داد");
+    }
+});
+</script>
+
+</body>
+</html>

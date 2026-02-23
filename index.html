@@ -1,0 +1,814 @@
+
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>انجمن علمی معماری پاراکس</title>
+  <link href="https://cdn.fontcdn.ir/Font/Persian/Vazir/Vazir.css" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Vazir', sans-serif;
+      background-color: #1f2e3b;
+      color: #E6D6B4;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* --- Header Section --- */
+  /* --- Header Section with Parallax --- */
+header {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  background: 
+    linear-gradient(to bottom right, rgba(38,68,92,0.85), rgba(38,68,92,0.85)),
+    url("images/header-bg.jpg") center/cover no-repeat fixed;
+  animation: headerFade 600s ease-in-out infinite alternate;  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 4px solid #E6D6B4;
+  will-change: background-position;
+}
+
+@keyframes headerFade {
+  0% {
+    background: 
+      linear-gradient(to bottom right, rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+      url("images/header-bg.jpg") center/cover no-repeat fixed;
+  }
+  100% {
+    background:
+      linear-gradient(to bottom right, rgba(38,68,92,0.85), rgba(38,68,92,0.85)),
+      url("images/header-bg.jpg") center/cover no-repeat fixed;
+  }
+}
+
+/* محتوا در هدر */
+.header-content {
+  width: 90%;
+  max-width: 1000px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #E6D6B4;
+  z-index: 2;
+  position: relative;
+}
+
+/* متن سمت راست */
+.header-text {
+  text-align: right;
+  font-family: "Vazir", sans-serif;
+}
+
+.header-text h1 {
+  font-size: 28px;
+  margin: 0;
+  color: #E6D6B4;
+}
+
+.header-text p {
+  margin-top: 10px;
+  color: #E6D6B4;
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+/* لوگو سمت چپ */
+.header-logo img {
+  width: 110px;
+  height: auto;
+  filter: drop-shadow(0 0 6px rgba(0,0,0,0.5));
+  animation: logoFade 3s ease-in-out forwards;
+}
+
+@keyframes logoFade {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+
+
+/* موبایل */
+@media (max-width: 600px) {
+  header {
+    height: 300px;
+    background-attachment: scroll; /* برای جلوگیری از لگ روی موبایل */
+  }
+
+  .header-content {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .header-logo img {
+    width: 80px;
+    margin-bottom: 10px;
+  }
+
+  .header-text h1 {
+    font-size: 22px;
+  }
+
+  .header-text p {
+    font-size: 14px;
+  }
+}
+
+    .event {
+      background-color: #3E3E3E;
+      margin: 3rem auto;
+      max-width: 900px;
+      border-radius: 15px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .event img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 1rem;
+    }
+
+    .event h2 {
+      color: #E6D6B4;
+    }
+
+    .event p {
+      color: #ddd;
+      margin-bottom: 1rem;
+    }
+
+    .event button {
+      background-color: #E6D6B4;
+      color: #26445C;
+      border: none;
+      border-radius: 8px;
+      padding: .7rem 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .event button:hover {
+      background-color: #cdbf9e;
+    }
+
+      /* 🌆 بخش اخبار */
+.news-section {
+  position: relative;
+  overflow: hidden;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  border-top: 4px solid #E6D6B4;
+  border-bottom: 4px solid #E6D6B4;
+  color: #26445C;
+  text-align: center;
+  z-index: 1;
+}
+
+/* پس‌زمینه با پارالاکس */
+.news-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 120%;
+  background: url("images/news-bg.jpg") center/cover no-repeat;
+  z-index: 0;
+  transform: translateY(0);
+  transition: transform 0.1s linear;
+}
+
+/* تیتر */
+.news-section h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 50px;
+  color: #26445C;
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+  padding: 10px 25px;
+  border-radius: 15px;
+  display: inline-block;
+}
+
+/* گرید کارت‌ها */
+.news-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  position: relative;
+  z-index: 1;
+}
+
+/* کارت‌های شیشه‌ای (Liquid Glass Effect) */
+.news-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px) saturate(180%);
+  -webkit-backdrop-filter: blur(10px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 15px;
+  padding: 25px;
+  width: 280px;
+  text-align: right;
+  transition: transform 0.3s ease, background 0.3s ease;
+  color: #26445C;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.news-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.news-card h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+  color: #26445C;
+}
+
+.news-card p {
+  color: #26445C;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* 📱 موبایل */
+@media (max-width: 768px) {
+  .news-bg {
+    background-attachment: scroll;
+  }
+
+  .news-card {
+    width: 90%;
+  }
+}
+
+/* 💻 دسکتاپ */
+@media (min-width: 769px) {
+  .news-bg {
+    background-attachment: fixed;
+    height: 100%;
+    transform: none !important;
+  }
+}
+    
+.gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fade-slider {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.fade-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.fade-slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.fade-slide img {
+  width: 100%;
+  border-radius: 15px;
+}
+
+.caption {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  background: rgba(38, 68, 92, 0.7);
+  color: #E6D6B4;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+    /* 🌙 فوتر سایت با افکت نور */
+.site-footer {
+  position: relative;
+  background: #26445C;
+  color: #E6D6B4;
+  padding: 60px 20px 30px;
+  text-align: center;
+  font-family: "Vazir", sans-serif;
+  border-top: 3px solid #E6D6B4;
+  overflow: hidden;
+}
+
+/* ✨ افکت نور از پایین */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200%;
+  height: 150px;
+  background: radial-gradient(ellipse at center, rgba(230, 214, 180, 0.3) 0%, transparent 70%);
+  filter: blur(25px);
+  animation: footerGlow 6s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+/* انیمیشن درخشش */
+@keyframes footerGlow {
+  from {
+    opacity: 0.3;
+    transform: translateX(-50%) scale(1);
+  }
+  to {
+    opacity: 0.6;
+    transform: translateX(-50%) scale(1.2);
+  }
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1100px;
+  margin: 0 auto 40px;
+  gap: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-logo {
+  flex: 1 1 300px;
+  text-align: right;
+}
+
+.footer-logo img {
+  width: 80px;
+  height: auto;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 0 8px rgba(230, 214, 180, 0.5));
+}
+
+.footer-logo h2 {
+  font-size: 18px;
+  color: #E6D6B4;
+  line-height: 1.6;
+}
+
+.footer-contact {
+  flex: 1 1 250px;
+  text-align: right;
+}
+
+.footer-contact h3 {
+  color: #E6D6B4;
+  font-size: 20px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #E6D6B4;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.footer-contact p {
+  margin: 5px 0;
+  font-size: 15px;
+}
+
+.footer-contact a {
+  display: inline-block;
+  margin-top: 8px;
+  color: #E6D6B4;
+  text-decoration: none;
+  font-weight: bold;
+  border: 1px solid #E6D6B4;
+  border-radius: 8px;
+  padding: 6px 14px;
+  transition: 0.3s ease;
+}
+
+.footer-contact a:hover {
+  background: #E6D6B4;
+  color: #26445C;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(230, 214, 180, 0.4);
+  padding-top: 20px;
+  font-size: 14px;
+  opacity: 0.9;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-bottom strong {
+  color: #E6D6B4;
+}
+
+/* 📱 واکنش‌گرا */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-logo, .footer-contact {
+    text-align: center;
+  }
+
+  .footer-logo img {
+    width: 70px;
+  }
+}
+
+    @media (max-width: 768px) {
+      .slide img {
+        height: auto;
+      }
+    }
+
+.fade-slider {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: 20px auto;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.4);
+}
+
+.fade-slide {
+  position: absolute;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.fade-slide.active {
+  opacity: 1;
+  position: relative;
+} 
+
+.fade-slide img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+.caption {
+  background: rgba(0,0,0,0.6);
+  color: #E6D6B4;
+  padding: 10px;
+  font-family: "Vazir", sans-serif;
+  font-size: 14px;
+}
+
+   /* --- Counters Section --- */
+.counters-section {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background-color: #3E3E3E;
+  padding: 60px 20px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.counter-card {
+  text-align: center;
+  background: rgba(38,68,92,0.8);
+  padding: 30px 20px;
+  border-radius: 15px;
+  color: #E6D6B4;
+  flex: 1 1 200px;
+  max-width: 250px;
+  font-family: "Vazir", sans-serif;
+  box-shadow: 0 0 15px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease;
+}
+
+.counter-card:hover {
+  transform: translateY(-5px);
+}
+
+.counter-card h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+  color: #E6D6B4;
+}
+
+.counter {
+  display: block;
+  font-size: 32px;
+  font-weight: bold;
+  color: #E6D6B4;
+}
+
+  /* 🔄 Loader */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #26445C;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.6s ease;
+}
+
+#loader.fade-out {
+  opacity: 0;
+}
+
+/* Spinner */
+.spinner {
+  width: 45px;
+  height: 45px;
+  border: 4px solid rgba(230, 214, 180, 0.2);
+  border-top-color: #E6D6B4;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* 🌟 انیمیشن عمومی برای سکشن‌ها */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.9s ease-out;
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* انیمیشن hover برای دکمه‌ها */
+button, .btn, .footer-contact a {
+  transition: all 0.3s ease;
+}
+
+button:hover, .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(230, 214, 180, 0.3);
+}
+  </style>
+</head>
+<body>
+  <!-- 🔄 Loader -->
+<div id="loader">
+  <div class="spinner"></div>
+</div>
+ <header>
+  <div class="header-content">
+    <div class="header-text">
+      <h1>انجمن علمی معماری پاراکس</h1>
+      <p>مرکز خلاقیت، ایده و طراحی دانشجویان معماری</p>
+    </div>
+    <div class="header-logo">
+      <img src="images/logo-placeholder.png" alt="Parax Logo">
+    </div>
+  </div>
+</header>
+
+  <section class="event fade-in-up">
+    <img src="images/event-image.jpg" alt="ورکشاپ اسکیس معماری">
+    <h2>ورکشاپ اسکیس معماری</h2>
+    <p>در این ورکشاپ مهارت‌های اسکیس و طراحی سریع را با اساتید برجسته تمرین کنید.</p>
+    <button onclick="window.location.href='register.html'">ثبت‌نام در ایونت</button>
+  </section>
+
+   <section class="news-section fade-in-up">
+  <div class="news-bg"></div>
+
+  <div class="news-overlay">
+    <h2>اخبار جدید انجمن</h2>
+    <div class="news-container">
+      <div class="news-card">
+        <h3>ورکشاپ اسکیس</h3>
+        <p>برگزاری ورکشاپ طراحی اسکیس در دانشکده معماری با حضور اساتید برجسته.</p>
+      </div>
+      <div class="news-card">
+        <h3>بازدید از پروژه‌های شهری</h3>
+        <p>اعضای انجمن علمی از پروژه‌های جدید شهری بازدید کردند.</p>
+      </div>
+      <div class="news-card">
+        <h3>مسابقه طراحی داخلی</h3>
+        <p>مسابقه طراحی داخلی بین دانشجویان برگزار شد و برگزیدگان معرفی شدند.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+ 
+
+<section class="gallery">
+    <h2>ایونت‌های برگزارشده</h2>
+    <div class="fade-slider">
+      <div class="fade-slide active">
+        <img src="images/gallery1.jpg" alt="اسکیس معماری ۱">
+        <div class="caption">ورکشاپ اسکیس معماری - ترم بهار</div>
+      </div>
+      <div class="fade-slide">
+        <img src="images/gallery2.jpg" alt="اسکیس معماری ۲">
+        <div class="caption">کارگاه ماکت‌سازی و طراحی حجم</div>
+      </div>
+      <div class="fade-slide">
+        <img src="images/gallery3.jpg" alt="اسکیس معماری ۳">
+        <div class="caption">نمایشگاه طرح‌های برتر دانشجویان</div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="counters-section fade-in-up">
+  <div class="counter-card">
+    <h3>رویدادهای انجام شده</h3>
+    <span class="counter" data-target="86">0</span>
+  </div>
+
+  <div class="counter-card">
+    <h3>کل افراد شرکت‌کننده</h3>
+    <span class="counter" data-target="525">0</span>
+  </div>
+
+  <div class="counter-card">
+    <h3>تعداد بازدید از پروژه‌ها</h3>
+    <span class="counter" data-target="13">0</span>
+  </div>
+</section>
+
+    <footer class="site-footer fade-in-up">
+  <div class="footer-container">
+    <div class="footer-logo">
+      <img src="images/logo-placeholder.png" alt="Parax Logo" />
+      <h2>دانشکده معماری دانشگاه فنی‌مهندسی شهید باهنر</h2>
+    </div>
+
+    <div class="footer-contact">
+      <h3>تماس با ما</h3>
+      <p>📍 دانشگاه ملی مهارت شیراز</p>
+      <p>📞 09909592025</p>
+      <a href="https://t.me/memarpars" target="_blank">کانال اطلاع‌رسانی پاراکس</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 انجمن علمی معماری پاراکس — تمامی حقوق محفوظ است.</p>
+    <p>Under improvement by </p> <a href="https://t.me/geekograph" target="_blank" class="neon-signature">
+  <span class="g">G</span><span class="eeko">EEKO</span>
+</a>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap');
+
+.neon-signature {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 32px;
+  text-decoration: none;
+  display: inline-block;
+  color: #000000; /* متن پایه مشکی */
+  transition: transform 0.6s ease, color 0.6s ease;
+  transform-origin: center; /* مرکز برای چرخش */
+}
+
+.neon-signature .g {
+  color: #369B5F;
+}
+
+.neon-signature .eeko {
+  color: #000000;
+}
+
+.neon-signature:hover {
+  transform: rotateX(180deg); /* چرخش 180 درجه حول محور افقی */
+  color: #08D600; /* رنگ نئون هنگام هاور */
+}
+</style>
+  </div>
+</footer>
+</script>
+  <script>
+  const counters = document.querySelectorAll('.counter');
+
+  const options = {
+    root: null,
+    threshold: 0.5 // وقتی 50% بخش دیده شد
+  };
+
+  const startCount = (counter) => {
+    const target = +counter.getAttribute('data-target');
+    let count = 0;
+    const increment = target / 200;
+
+    const updateCount = () => {
+      count += increment;
+      if(count < target) {
+        counter.innerText = Math.ceil(count);
+        requestAnimationFrame(updateCount);
+      } else {
+        counter.innerText = target;
+      }
+    };
+
+    updateCount();
+  };
+
+  const observer = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        startCount(entry.target);
+        observer.unobserve(entry.target); // فقط یک بار اجرا شود
+      }
+    });
+  }, options);
+
+  counters.forEach(counter => observer.observe(counter));
+</script>
+<script>
+  const bg = document.querySelector('.news-bg');
+
+  // فقط برای موبایل اجرا کن
+  if (window.innerWidth <= 768) {
+    window.addEventListener('scroll', () => {
+      const scrollY = window.scrollY;
+      const sectionTop = bg.parentElement.offsetTop;
+      const sectionHeight = bg.parentElement.offsetHeight;
+      const windowHeight = window.innerHeight;
+
+      if (scrollY + windowHeight > sectionTop && scrollY < sectionTop + sectionHeight) {
+        const offset = (scrollY - sectionTop) * 0.3;
+        bg.style.transform = `translateY(${offset}px)`;
+      }
+    });
+  }
+</script>
+<script>
+  window.addEventListener("load", () => {
+    const loader = document.getElementById("loader");
+    loader.classList.add("fade-out");
+    setTimeout(() => loader.style.display = "none", 600);
+  });
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target); // فقط یکبار انیمیشن
+          }
+        });
+      },
+      { threshold: 0.1 } // وقتی 10٪ عنصر دیده شد
+    );
+
+    document.querySelectorAll(".fade-in-up").forEach(el => observer.observe(el));
+  });
+</script>
+<script>
+const slides = document.querySelectorAll('.fade-slide');
+let currentIndex = 0;
+const slideInterval = 2000; // 2 ثانیه
+
+function showNextSlide() {
+  slides[currentIndex].classList.remove('active');
+  currentIndex = (currentIndex + 1) % slides.length; // برگشت نرم به اول
+  slides[currentIndex].classList.add('active');
+}
+
+setInterval(showNextSlide, slideInterval);
+</script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+[
+  {
+    "name": "Shift manager ",
+    "nationalId": "2284573215",
+    "studentId": "565725875553547455",
+    "phone": "09021057760",
+    "university": "باهنر ",
+    "major": "معماری",
+    "date": "2025-11-09T09:57:30.103Z"
+  },
+  {
+    "name": "علیرضا کوشکی",
+    "nationalId": "2284573215",
+    "studentId": "565725875553547455",
+    "phone": "+98 902 105 7760",
+    "university": "باهنر ",
+    "major": "معماری",
+    "date": "2025-11-09T10:48:20.448Z"
+  },
+  {
+    "fullname": "علیرضا کوشکی",
+    "nationalId": "2284573215",
+    "studentId": "546465469451984684",
+    "phone": "09177142275",
+    "university": "خصیتهثبن",
+    "field": "معماری",
+    "date": "2025-11-19T10:34:43.851Z"
+  },
+  {
+    "fullname": "احسان کوشکی",
+    "studentId": "565725875553547455",
+    "birth": "1386/4/5",
+    "phone": "09021057760",
+    "major": "معماری",
+    "term": "10",
+    "studyType": "شبانه",
+    "native": "غیر بومی",
+    "city": "Dehbid",
+    "otherClub": "خیر",
+    "otherClubName": "",
+    "parts": [
+      "علمی",
+      "مسابقات",
+      "بازدید علمی",
+      "رسانه"
+    ],
+    "suggestions": "Site",
+    "date": "2025-11-25T20:48:26.758Z"
+  },
+  {
+    "name": "احسان کوشکی",
+    "studentId": "565725875553547455",
+    "birth": "1386/4/5",
+    "phone": "09021057760",
+    "major": "معماری",
+    "term": "10",
+    "studyType": "Shab",
+    "native": "غیر بومی",
+    "city": "Shiraz",
+    "otherClubs": "Gony",
+    "parts": [
+      "علمی",
+      "همایش",
+      "مقاله‌نویسی",
+      "رسانه"
+    ],
+    "suggestions": "Ggggggg,",
+    "date": "2025-11-25T21:32:30.169Z"
+  },
+  {
+    "name": "",
+    "studentId": "",
+    "birth": "",
+    "phone": "",
+    "major": "",
+    "term": "",
+    "studyType": "",
+    "native": "بومی",
+    "city": "",
+    "otherClubs": "",
+    "parts": [],
+    "suggestions": "",
+    "date": "2025-12-04T17:52:47.274Z"
+  },
+  {
+    "fullname": "علیرضا کوشکی",
+    "nationalId": "2284573215",
+    "studentId": "546465469451984684",
+    "phone": "09177142275",
+    "university": "خصیتهثبن",
+    "field": "معماری",
+    "date": "2025-12-04T18:44:11.185Z"
+  }
+]

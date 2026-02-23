@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ثبت‌نام ورکشاپ</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Vazirmatn", sans-serif;
+      background: #26445C;
+      color: #1a1a1a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .form-container {
+      background: #fff;
+      width: 95%;
+      max-width: 420px;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      animation: fade 0.5s ease;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      text-align: center;
+      color: #26445C;
+      margin-bottom: 20px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 5px;
+      color: #26445C;
+      font-size: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #bfc9d1;
+      outline: none;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+
+    input:focus {
+      border-color: #26445C;
+      box-shadow: 0 0 5px rgba(38,68,92,0.3);
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      border: none;
+      background: #26445C;
+      color: #fff;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #1d3648;
+    }
+
+    .error {
+      margin-top: 10px;
+      color: #d10000;
+      text-align: center;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="form-container">
+    <h2>ثبت‌نام ورکشاپ معماری</h2>
+
+    <form id="registerForm">
+
+      <label>نام و نام خانوادگی</label>
+      <input type="text" name="fullname" required />
+
+      <label>کد ملی</label>
+      <input type="text" name="nationalId" required maxlength="10"
+             oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+
+      <label>شماره دانشجویی</label>
+      <input type="text" name="studentId" required
+             oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+
+      <label>شماره تماس</label>
+      <input type="tel" name="phone" required maxlength="11"
+             inputmode="numeric" pattern="[0-9]*"
+             oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+
+      <label>نام دانشگاه</label>
+      <input type="text" name="university" required />
+
+      <label>رشته تحصیلی</label>
+      <input type="text" name="field" required />
+
+      <button type="submit">ثبت‌نام</button>
+
+      <div class="error" id="errorBox"></div>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const form = e.target;
+      const data = {
+        fullname: form.fullname.value.trim(),
+        nationalId: form.nationalId.value.trim(),
+        studentId: form.studentId.value.trim(),
+        phone: form.phone.value.trim(),
+        university: form.university.value.trim(),
+        field: form.field.value.trim()
+      };
+
+      const box = document.getElementById("errorBox");
+      box.textContent = "";
+
+      try {
+        const res = await fetch("/api/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        const json = await res.json();
+
+        if (!json.ok) {
+          box.textContent = json.message || "خطا! لطفاً دوباره تلاش کنید.";
+          return;
+        }
+
+        // انتقال به صفحه موفقیت
+        window.location.href = "success.html";
+
+      } catch (err) {
+        box.textContent = "مشکلی پیش آمده!";
+      }
+    });
+  </script>
+
+</body>
+</html>

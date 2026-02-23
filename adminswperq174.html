@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لیست ثبت‌نامی‌ها - پاراکس</title>
+<style>
+  body {
+    font-family: 'Vazir', sans-serif;
+    background: #26445C;
+    color: #E6D6B4;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    overflow: hidden;
+  }
+
+  th, td {
+    padding: 12px 15px;
+    text-align: right;
+    border-bottom: 1px solid rgba(230,214,180,0.3);
+    color: #26445C;
+  }
+
+  th {
+    background: rgba(230,214,180,0.3);
+    color: #26445C;
+    position: sticky;
+    top: 0;
+  }
+
+  tr:hover {
+    background: rgba(230,214,180,0.2);
+  }
+
+  .table-container {
+    max-width: 1000px;
+    margin: auto;
+    overflow-x: auto;
+    border-radius: 15px;
+  }
+
+  .record-count {
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: bold;
+  }
+
+  #login-message {
+    text-align: center;
+    margin-top: 50px;
+    font-weight: bold;
+    color: #E6D6B4;
+  }
+</style>
+</head>
+<body>
+
+<h2>لیست ثبت‌نامی‌ها</h2>
+<div id="login-message">در حال بررسی دسترسی...</div>
+
+<div class="record-count" id="record-count"></div>
+<div class="table-container" id="table-container" style="display:none;">
+  <table id="registrations-table">
+    <thead>
+      <tr>
+        <th>ردیف</th>
+        <th>نام و نام خانوادگی</th>
+        <th>کد ملی</th>
+        <th>شماره دانشجویی</th>
+        <th>شماره تماس</th>
+        <th>دانشگاه</th>
+        <th>رشته تحصیلی</th>
+        <th>تاریخ ثبت</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- اطلاعات از JSON بارگذاری می‌شوند -->
+    </tbody>
+  </table>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+
+  // ----- ورود ساده -----
+  const USERNAME = "paraxadmin";
+  const PASSWORD = "23174";
+
+  let username = prompt("لطفاً نام کاربری را وارد کنید:");
+  let password = prompt("لطفاً رمز عبور را وارد کنید:");
+
+  if(username !== USERNAME || password !== PASSWORD){
+    document.getElementById("login-message").textContent = "نام کاربری یا رمز عبور اشتباه است!";
+    return; // دسترسی رد شد
+  }
+
+  // ورود موفق
+  document.getElementById("login-message").style.display = "none";
+  document.getElementById("table-container").style.display = "block";
+
+  // ----- بارگذاری داده‌ها -----
+  async function loadRegistrations() {
+    try {
+      const res = await fetch('/api/registrations');
+      const data = await res.json();
+      const tbody = document.querySelector('#registrations-table tbody');
+      tbody.innerHTML = '';
+
+      data.forEach((item, index) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${item.fullname}</td>
+          <td>${item.nationalId}</td>
+          <td>${item.studentId}</td>
+          <td>${item.phone}</td>
+          <td>${item.university}</td>
+          <td>${item.field}</td>
+          <td>${new Date(item.date).toLocaleString('fa-IR')}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('record-count').textContent = `تعداد کل ثبت‌نامی‌ها: ${data.length}`;
+    } catch (err) {
+      console.error(err);
+      document.getElementById('record-count').textContent = 'خطا در بارگذاری اطلاعات!';
+    }
+  }
+
+  loadRegistrations();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+[
+  {
+    "fullname": "علیرضا کوشکی ",
+    "studentId": "565725875553547455",
+    "birthDate": "1386/04/05",
+    "phone": "09024057860",
+    "majorType": "کارشناسی",
+    "term": "1",
+    "studyType": "روزانه",
+    "localType": "بومی",
+    "otherAssoc": "کامپیوتر ",
+    "coopSections": "علمی ",
+    "suggestions": "سلام ",
+    "date": "2025-11-25T19:27:55.436Z"
+  },
+  {
+    "fullname": "علیرضا کوشکی ",
+    "studentId": "05886859778",
+    "birthDate": "584258",
+    "phone": "09123456789",
+    "majorType": "کاردانی",
+    "term": "55788",
+    "studyType": "شبانه",
+    "localType": "بومی",
+    "otherAssoc": "خیر",
+    "coopSections": "Ghf",
+    "suggestions": "F6yf",
+    "date": "2025-11-25T19:38:02.263Z"
+  },
+  {
+    "fullname": "احسان کوشکی",
+    "student_id": "",
+    "birthdate": "1386/4/5",
+    "phone": "09021057760",
+    "major": "کارشناسی",
+    "term": "3",
+    "study_status": "روزانه",
+    "residence": "غیر بومی",
+    "city": "tabriz",
+    "other_org": "بله",
+    "org_name": "Pci r",
+    "sections": [
+      "علمی",
+      "برگزاری همایش",
+      "مقاله نویسی",
+      "رسانه و تولید محتوا"
+    ],
+    "suggestions": "Khaste nabashid",
+    "saved_at": "2025-11-25T20:08:15.648Z"
+  },
+  {
+    "fullname": "احسان کوشکی",
+    "student_id": "878t68hgg",
+    "birthdate": "1386/4/5",
+    "phone": "09021057760",
+    "major": "کارشناسی",
+    "term": "3",
+    "study_status": "روزانه",
+    "residence": "غیر بومی",
+    "city": "tabriz",
+    "other_org": "بله",
+    "org_name": "Pci r",
+    "sections": [
+      "علمی",
+      "برگزاری همایش",
+      "مقاله نویسی",
+      "رسانه و تولید محتوا"
+    ],
+    "suggestions": "Khaste nabashid",
+    "saved_at": "2025-11-25T20:08:26.498Z"
+  },
+  {
+    "fullname": "Alireza kooshki",
+    "studentId": "0588685",
+    "birthday": "1385/04/04",
+    "phone": "09024057860",
+    "field": "Architectural ",
+    "term": "3",
+    "status": "روزانه",
+    "resident": "بومی",
+    "city": "",
+    "otherClub": "بله",
+    "clubName": "Pc",
+    "skills": "Tolid mohtava",
+    "saved_at": "2025-11-25T20:22:25.512Z"
+  },
+  {
+    "fullname": "Khiyar",
+    "studentId": "565725875553547455",
+    "birth": "1386/4/5",
+    "phone": "09021057760",
+    "field": "Architectural ",
+    "term": "12",
+    "status": "شبانه",
+    "resident": "غیر بومی",
+    "city": "Dehbid",
+    "otherClub": "بله",
+    "clubName": "Taxi",
+    "skills": "Sitting on something ",
+    "saved_at": "2025-11-25T20:57:44.183Z"
+  }
+]
